@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SOS Femmes – Application</title>
+<meta name="claude:search" content="Plateforme web africaine d’aide aux victimes de violences basées sur le genre. On peut demander de l’aide, être écouté, orienté vers un soutien psychologique, juridique ou médical, et les associations partenaires peuvent s’inscrire. Ressemble à un portail d’aide ou une ligne d’écoute en ligne.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8FC;--surface:#fff;--ink:#2A1B3D;--muted:#5E5270;--line:#E3DAEA;--primary:#4B2A6B;--on-primary:#fff;--gold:#E3A02F;--teal:#0F6B6B;--alert:#B3261E;--soft:#F1E9F6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17101F;--surface:#221832;--ink:#F3EDF8;--muted:#B9ACC9;--line:#3A2C50;--primary:#C9A6EE;--on-primary:#1B0F29;--soft:#2B1E3E;--teal:#5CC4C4;--alert:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17101F;--surface:#221832;--ink:#F3EDF8;--muted:#B9ACC9;--line:#3A2C50;--primary:#C9A6EE;--on-primary:#1B0F29;--soft:#2B1E3E;--teal:#5CC4C4;--alert:#FF8A80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2rem,7vw,3.4rem)}h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}h3{font-size:1.2rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.safe{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--primary);color:var(--on-primary);font-size:.95rem}
+.safe .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.safe button{background:var(--alert);color:#fff;border:0;border-radius:6px;padding:9px 14px;font:700 .95rem inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.kente{height:14px;background:repeating-linear-gradient(90deg,var(--gold) 0 28px,var(--teal) 28px 44px,var(--primary) 44px 84px,var(--alert) 84px 96px)}
+header.hero{padding:44px 0 36px}
+.brand{font:700 1.1rem Fraunces,serif;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.brand i{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--gold),var(--teal),var(--primary),var(--alert),var(--gold))}
+.lead{font-size:1.2rem;color:var(--muted)}
+.btn{display:inline-block;background:var(--primary);color:var(--on-primary);border:0;border-radius:8px;padding:14px 22px;font:700 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.danger{background:var(--soft);border-left:6px solid var(--alert);padding:14px 18px;border-radius:6px;margin-top:26px;max-width:62ch}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h3{margin-bottom:.3em}.card p{margin:0;color:var(--muted)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:20px 0 0;display:grid;gap:14px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--gold);color:#2A1B3D;font:700 1.2rem Fraunces,serif;display:grid;place-items:center}
+form{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:16px;max-width:680px}
+label,legend{font-weight:700;display:block;margin-bottom:6px}
+fieldset{border:0;padding:0;margin:0}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:12px}
+textarea{min-height:110px;resize:vertical}
+.checks{display:grid;gap:8px}
+.checks label{font-weight:400;display:flex;gap:10px;align-items:center;margin:0}
+.checks input{width:20px;height:20px;accent-color:var(--primary)}
+.note{font-size:.9rem;color:var(--muted)}
+.ok{display:none;background:var(--soft);border-left:6px solid var(--teal);padding:16px;border-radius:6px;max-width:680px}
+.ok.show{display:block}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button{flex:1;max-width:240px;padding:12px;border-radius:8px;border:2px solid var(--primary);background:transparent;color:var(--primary);font:700 1rem inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--primary);color:var(--on-primary)}
+.code{font:700 1.4rem Fraunces,serif;letter-spacing:.08em;background:var(--surface);padding:2px 10px;border-radius:6px;display:inline-block;margin:4px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1;min-width:200px}
+.req{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:8px;padding:14px;margin-bottom:12px}
+.req.u0{border-left-color:var(--alert)}.req small{color:var(--muted)}.req .row{margin-top:10px}
+.req button{border:1.5px solid var(--primary);background:transparent;color:var(--primary);border-radius:6px;padding:8px 12px;font:700 .9rem inherit;font-family:inherit;cursor:pointer}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="safe"><div class="wrap"><span>Page privée : quittez en un clic si besoin.</span><button type="button" id="exit">Quitter vite</button></div></div>
+<div class="kente" aria-hidden="true"></div>
+
+<header class="hero"><div class="wrap">
+<div class="brand"><i aria-hidden="true"></i>SOS Femmes</div>
+<h1>Vous n’êtes pas seule. Parlez, nous vous écoutons.</h1>
+<p class="lead">Une plateforme africaine pour les femmes et les filles victimes de violences basées sur le genre : écoute, soutien psychologique, aide juridique et accompagnement médical, dans votre pays et dans votre langue.</p>
+<div class="cta"><a class="btn" href="#aide">Demander de l’aide</a><a class="btn alt" href="#partenaires">Rejoindre le réseau</a></div>
+<div class="danger"><strong>Danger immédiat ?</strong> Appelez la police ou les secours de votre pays, ou rendez-vous dans un lieu sûr. Cette plateforme ne remplace pas un appel d’urgence.</div>
+</div></header>
+
+<section id="services"><div class="wrap">
+<h2>Ce que nous faisons pour vous</h2>
+<div class="grid">
+<div class="card"><h3>Écoute et orientation</h3><p>Une équipe formée reçoit votre demande, vous écoute sans jugement et vous oriente vers la bonne aide.</p></div>
+<div class="card"><h3>Soutien psychologique</h3><p>Des psychologues vous accompagnent par messages ou appel, à votre rythme.</p></div>
+<div class="card"><h3>Aide juridique</h3><p>Connaître vos droits, déposer plainte, être accompagnée devant la justice par des juristes partenaires.</p></div>
+<div class="card"><h3>Prise en charge médicale</h3><p>Nous vous conduisons vers un centre de santé : soins, certificat médical, prévention.</p></div>
+<div class="card"><h3>Réseau d’associations</h3><p>ONG, associations et institutions partenaires reçoivent les cas et assurent le suivi local.</p></div>
+<div class="card"><h3>Information</h3><p>Fiches simples sur les violences, vos droits et les démarches, pays par pays.</p></div>
+</div>
+</div></section>
+
+<section id="comment"><div class="wrap">
+<h2>Comment ça se passe</h2>
+<ol class="steps">
+<li><div><strong>Vous nous écrivez.</strong><br>Par le formulaire, sous votre nom ou de façon anonyme.</div></li>
+<li><div><strong>Nous vous répondons.</strong><br>Une écoutante vous contacte par le moyen que vous avez choisi.</div></li>
+<li><div><strong>Nous évaluons l’urgence.</strong><br>Votre sécurité passe en premier.</div></li>
+<li><div><strong>Nous vous orientons.</strong><br>Psychologue, juriste, centre médical ou association proche de vous.</div></li>
+<li><div><strong>Nous assurons le suivi.</strong><br>Nous restons en contact jusqu’à ce que vous soyez en sécurité.</div></li>
+</ol>
+</div></section>
+
+<section id="aide"><div class="wrap">
+<h2>Demander de l’aide</h2>
+<p>Pour vous-même ou pour une personne que vous connaissez. Rien n’est obligatoire sauf le pays et le besoin.</p>
+<form id="f-aide">
+<div><label for="pays">Votre pays</label>
+<select id="pays" required><option value="">Choisir…</option><option>Algérie</option><option>Bénin</option><option>Burkina Faso</option><option>Cameroun</option><option>Côte d’Ivoire</option><option>RD Congo</option><option>Égypte</option><option>Éthiopie</option><option>Gabon</option><option>Ghana</option><option>Guinée</option><option>Kenya</option><option>Madagascar</option><option>Mali</option><option>Maroc</option><option>Niger</option><option>Nigeria</option><option>Ouganda</option><option>Rwanda</option><option>Sénégal</option><option>Afrique du Sud</option><option>Tchad</option><option>Togo</option><option>Tunisie</option><option>Autre pays africain</option></select></div>
+<fieldset><legend>De quoi avez-vous besoin ?</legend>
+<div class="checks">
+<label><input type="checkbox" name="b"> Être écoutée</label>
+<label><input type="checkbox" name="b"> Un psychologue</label>
+<label><input type="checkbox" name="b"> Des conseils juridiques</label>
+<label><input type="checkbox" name="b"> Des soins médicaux</label>
+<label><input type="checkbox" name="b"> Un lieu sûr</label>
+</div></fieldset>
+<div><label for="urg">Est-ce urgent ?</label>
+<select id="urg"><option>Je suis en danger maintenant</option><option>Dans les prochains jours</option><option selected>Pas d’urgence immédiate</option></select></div>
+<div><label for="msg">Votre situation (si vous le souhaitez)</label><textarea id="msg" placeholder="Écrivez ce que vous voulez partager."></textarea></div>
+<div class="checks"><label><input type="checkbox" id="anon" checked> Je préfère rester anonyme</label></div>
+<div id="contact" class="hide" style="display:grid;gap:12px">
+<div><label for="nom">Prénom ou nom d’usage</label><input type="text" id="nom" autocomplete="off"></div>
+<div><label for="tel">Comment vous joindre sans risque ?</label><input type="tel" id="tel" placeholder="Numéro de téléphone ou WhatsApp"></div>
+</div>
+<button class="btn" type="submit">Envoyer ma demande</button>
+<p class="note">Vos informations sont confidentielles et partagées uniquement avec votre accord.</p>
+</form>
+<div class="ok" id="ok-aide" role="status"><strong>Demande reçue.</strong> Votre code de suivi : <span class="code" id="code"></span><br>Notez-le : il vous permet de lire notre réponse sans compte. <span id="demo-note"></span><br>Si vous êtes en danger maintenant, appelez les secours de votre pays.</div>
+</div></section>
+
+<section id="partenaires"><div class="wrap">
+<h2>Associations et partenaires</h2>
+<p>Vous êtes une association, une ONG, un cabinet juridique, un centre de santé ou une institution ? Rejoignez le réseau pour recevoir les orientations de votre zone.</p>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="assoc">Association</button><button role="tab" aria-selected="false" data-t="pro">Professionnel</button></div>
+<form id="f-part">
+<div><label for="org" id="lab-org">Nom de l’association</label><input type="text" id="org" required></div>
+<div><label for="zone">Pays et ville d’intervention</label><input type="text" id="zone" required></div>
+<fieldset><legend>Services proposés</legend>
+<div class="checks">
+<label><input type="checkbox"> Hébergement d’urgence</label>
+<label><input type="checkbox"> Écoute et soutien psychologique</label>
+<label><input type="checkbox"> Assistance juridique</label>
+<label><input type="checkbox"> Santé et soins médicaux</label>
+<label><input type="checkbox"> Insertion et autonomisation</label>
+</div></fieldset>
+<div><label for="mail">Email de contact</label><input type="email" id="mail" required></div>
+<button class="btn" type="submit">Envoyer ma candidature</button>
+<p class="note">Chaque partenaire est vérifié avant d’être inscrit au réseau.</p>
+</form>
+<div class="ok" id="ok-part" role="status"><strong>Candidature reçue.</strong> Notre équipe vous écrira après vérification.</div>
+</div></section>
+
+<section id="suivi"><div class="wrap">
+<h2>Suivre ma demande</h2>
+<p>Entrez le code reçu après votre demande.</p>
+<div class="row" style="max-width:680px"><input type="text" id="scode" placeholder="Code de suivi" autocomplete="off" aria-label="Code de suivi"><button class="btn" id="bsuivi" type="button">Voir la réponse</button></div>
+<div class="ok" id="ok-suivi" role="status" style="margin-top:14px"></div>
+</div></section>
+
+<section id="equipe" class="hide"><div class="wrap">
+<h2>Espace équipe</h2>
+<form id="f-login" style="max-width:420px">
+<div><label for="em">Email</label><input type="email" id="em" required autocomplete="username"></div>
+<div><label for="pw">Mot de passe</label><input type="password" id="pw" required autocomplete="current-password" style="width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></div>
+<button class="btn" type="submit">Se connecter</button>
+<p class="note" id="lerr"></p>
+</form>
+<div id="dash" class="hide"><div class="row" style="justify-content:space-between;align-items:center"><h3 id="dtitle">Demandes</h3><button class="btn alt" id="logout" type="button">Se déconnecter</button></div><div id="list"></div><h3 style="margin-top:28px">Candidatures partenaires</h3><div id="plist"></div></div>
+</div></section>
+
+<footer><div class="wrap">
+<p><strong>Confidentialité.</strong> Ne partagez jamais cette page si votre agresseur peut voir votre téléphone. Utilisez la navigation privée et effacez l’historique.</p>
+<p><a href="#equipe" id="lteam">Espace équipe</a></p>
+<p>SOS Femmes © 2026 · Présent dans les pays africains grâce à ses partenaires locaux.</p>
+</div></footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,doc,setDoc,addDoc,getDoc,getDocs,updateDoc,query,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signInAnonymously,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+/* 1) Collez ici la configuration de votre projet Firebase */
+const cfg={apiKey:"AIzaSyDpyyXocEtyabQ4t_5S7yS9L36ylmymoYs",authDomain:"sos-femme-3a10a.firebaseapp.com",projectId:"sos-femme-3a10a",storageBucket:"sos-femme-3a10a.firebasestorage.app",messagingSenderId:"592644978651",appId:"1:592644978651:web:c1e6e8f31b785101e699fe"};
+const demo=cfg.apiKey.startsWith("VOTRE");
+let db,auth;
+if(!demo){const app=initializeApp(cfg);db=getFirestore(app);auth=getAuth(app)}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const code=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(12));return [...r].map(x=>a[x%a.length]).join("").replace(/(.{4})(?=.)/g,"$1-")};
+const ensureAnon=async()=>{if(!auth.currentUser)await signInAnonymously(auth)};
+$("exit").onclick=()=>{document.body.innerHTML="";document.title="Météo";location.replace("https://www.wikipedia.org")};
+const anon=$("anon"),contact=$("contact");
+const sync=()=>contact.classList.toggle("hide",anon.checked);anon.onchange=sync;sync();
+let ptype="assoc";
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ ptype=b.dataset.t;$("lab-org").textContent=ptype==="pro"?"Nom et profession":"Nom de l’association"});
+function done(fid,oid){$(fid).classList.add("hide");const o=$(oid);o.classList.add("show");o.scrollIntoView({block:"center"})}
+
+$("f-aide").addEventListener("submit",async e=>{
+ e.preventDefault();const c=code();
+ const besoins=[...e.target.querySelectorAll('input[name=b]:checked')].map(x=>x.parentElement.textContent.trim());
+ const d={pays:$("pays").value,besoins,urgence:$("urg").value,message:$("msg").value,anonyme:anon.checked,
+  nom:anon.checked?"":$("nom").value,tel:anon.checked?"":$("tel").value,statut:"nouvelle",createdAt:demo?0:serverTimestamp()};
+ try{
+  if(!demo){await ensureAnon();d.uid=auth.currentUser.uid;await setDoc(doc(db,"demandes",c),d)}
+  $("code").textContent=c;
+  $("demo-note").textContent=demo?"(Mode démo : rien n’a été enregistré, Firebase n’est pas encore configuré.)":"";
+  done("f-aide","ok-aide");
+ }catch(err){alert("L’envoi a échoué. Vérifiez votre connexion et réessayez.")}
+});
+
+$("f-part").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const services=[...e.target.querySelectorAll('.checks input:checked')].map(x=>x.parentElement.textContent.trim());
+ try{
+  if(!demo){await ensureAnon();await addDoc(collection(db,"partenaires"),{type:ptype,nom:$("org").value,zone:$("zone").value,services,email:$("mail").value,statut:"en_attente",uid:auth.currentUser.uid,createdAt:serverTimestamp()})}
+  done("f-part","ok-part");
+ }catch(err){alert("L’envoi a échoué. Réessayez.")}
+});
+
+$("bsuivi").onclick=async()=>{
+ const o=$("ok-suivi"),c=$("scode").value.trim().toUpperCase();o.classList.add("show");
+ if(!c){o.textContent="Entrez votre code de suivi.";return}
+ if(demo){o.textContent="Mode démo : configurez Firebase pour lire les réponses.";return}
+ try{const s=await getDoc(doc(db,"reponses",c));
+  o.innerHTML=s.exists()?"<strong>Statut : "+esc(s.data().statut)+"</strong><br>"+esc(s.data().message||""):"Votre demande est bien reçue. Aucune réponse pour l’instant, revenez bientôt."
+ }catch(err){o.textContent="Code introuvable ou erreur de connexion."}
+};
+
+/* Espace équipe */
+$("lteam").onclick=()=>$("equipe").classList.remove("hide");
+if(location.hash==="#equipe")$("equipe").classList.remove("hide");
+$("f-login").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(demo){$("lerr").textContent="Configurez Firebase pour activer l’espace équipe.";return}
+ try{await signInWithEmailAndPassword(auth,$("em").value,$("pw").value)}catch(err){$("lerr").textContent="Email ou mot de passe incorrect."}
+});
+$("logout").onclick=()=>signOut(auth);
+if(!demo)onAuthStateChanged(auth,u=>{
+ const staff=u&&!u.isAnonymous;
+ $("f-login").classList.toggle("hide",!!staff);$("dash").classList.toggle("hide",!staff);
+ if(staff)load();
+});
+async function load(){
+ try{
+  const r=await getDocs(query(collection(db,"demandes"),orderBy("createdAt","desc"),limit(50)));
+  $("dtitle").textContent="Demandes ("+r.size+")";
+  $("list").innerHTML=r.docs.map(s=>{const d=s.data();
+   return '<div class="req '+(d.urgence.startsWith("Je suis")?"u0":"")+'"><strong>'+esc(d.pays)+'</strong> · '+esc(d.statut)+'<br><small>'+esc(d.urgence)+'</small><p>'+esc((d.besoins||[]).join(", "))+'</p><p>'+esc(d.message)+'</p><small>'+(d.anonyme?"Anonyme":esc(d.nom)+" "+esc(d.tel))+' · '+esc(s.id)+'</small><div class="row"><button data-c="'+esc(s.id)+'" data-s="en_cours">Prendre en charge</button><button data-c="'+esc(s.id)+'" data-s="clôturée">Clôturer</button></div></div>'}).join("")||"<p>Aucune demande.</p>";
+  const p=await getDocs(query(collection(db,"partenaires"),orderBy("createdAt","desc"),limit(50)));
+  $("plist").innerHTML=p.docs.map(s=>{const d=s.data();return '<div class="req"><strong>'+esc(d.nom)+'</strong> ('+esc(d.type)+') · '+esc(d.zone)+'<br><small>'+esc((d.services||[]).join(", "))+' · '+esc(d.email)+' · '+esc(d.statut)+'</small><div class="row"><button data-p="'+s.id+'">Valider</button></div></div>'}).join("")||"<p>Aucune candidature.</p>";
+ }catch(err){$("list").innerHTML="<p>Accès refusé : ce compte n’est pas dans l’équipe.</p>"}
+}
+$("dash").addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.p){await updateDoc(doc(db,"partenaires",b.dataset.p),{statut:"valide"});return load()}
+ if(!b.dataset.c)return;
+ const m=prompt("Message pour la personne (elle le lira avec son code) :","");if(m===null)return;
+ await updateDoc(doc(db,"demandes",b.dataset.c),{statut:b.dataset.s});
+ await setDoc(doc(db,"reponses",b.dataset.c),{statut:b.dataset.s,message:m,updatedAt:serverTimestamp()});
+ load();
+});
+</script>
+</body>
+</html>
